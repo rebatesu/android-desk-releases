@@ -1,0 +1,119 @@
+:root {
+  --canvas: #0f141c;
+  --panel: #171f29;
+  --edge: rgba(255, 255, 255, 0.1);
+  --text: #e8edf2;
+  --muted: #8b97a6;
+  --mint: #59e0bf;
+  --danger: #ff7b7b;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background: var(--canvas);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+[hidden] { display: none !important; }
+
+button, input { font: inherit; color: inherit; }
+button {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--mint); }
+button.link { border: none; background: none; padding: 0; color: var(--muted); }
+input {
+  background: var(--canvas);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+input:focus { outline: none; border-color: var(--mint); }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.status { min-height: 1.4em; color: var(--muted); font-size: 14px; margin: 0; }
+.status.error { color: var(--danger); }
+
+/* 登录 */
+.login {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+.card {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+}
+.card h1 { margin: 0; font-size: 22px; }
+.card p { margin: 0; }
+#token { font-family: ui-monospace, Menlo, monospace; letter-spacing: 1px; text-transform: uppercase; }
+.check { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
+.card button[type="submit"] { background: var(--mint); color: #062a22; border: none; font-weight: 600; padding: 10px; }
+
+/* 设备与画面 */
+.desk { display: flex; height: 100%; }
+.side {
+  width: 260px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-right: 1px solid var(--edge);
+  background: var(--panel);
+  overflow-y: auto;
+}
+.side header { display: flex; justify-content: space-between; align-items: center; }
+.devices { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.devices button { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 2px; }
+.devices button.active { border-color: var(--mint); background: rgba(89, 224, 191, 0.1); }
+.devices small { color: var(--muted); }
+
+.stage { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.screen {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.screen:focus { outline: 1px solid var(--edge); }
+.screen video { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.placeholder {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+.keys { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.keys button { min-width: 64px; }
+.text { display: flex; gap: 8px; }
+.text input { flex: 1; min-width: 0; }
+
+@media (max-width: 720px) {
+  .desk { flex-direction: column; }
+  .side { width: auto; max-height: 34%; border-right: none; border-bottom: 1px solid var(--edge); }
+  .stage { padding: 8px; }
+}

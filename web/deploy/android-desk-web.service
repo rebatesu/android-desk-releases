@@ -1,0 +1,31 @@
+# 小微群控 Web 访问：systemd 服务示例。
+# 假设 web 目录放在 /opt/android-desk-web（里面有 node/ 和 public/），并已执行过
+#   cd /opt/android-desk-web/node && npm ci --omit=dev
+# 安装：
+#   sudo cp android-desk-web.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now android-desk-web
+#   journalctl -u android-desk-web -f     # 看日志
+# ExecStart 里的 node 路径用 `which node` 确认（宝塔的 Node 版本管理器装在 /www/server/nodejs/<版本>/bin/node）。
+[Unit]
+Description=Android Desk Web Access signaling server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=PORT=8787
+Environment=HOST=127.0.0.1
+WorkingDirectory=/opt/android-desk-web/node
+ExecStart=/usr/bin/node /opt/android-desk-web/node/server.mjs
+Restart=always
+RestartSec=2
+
+# 以临时的非特权用户运行，只读访问文件系统。
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+# docker build 的上下文是 web/：只需要 node/ 和 public/。
+**/node_modules
+.wrangler
+src
+deploy
+docker-compose.yml
+*.md
+.env

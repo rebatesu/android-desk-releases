@@ -1,0 +1,33 @@
+# 小微群控 Web 访问：Node 服务器 + Caddy（自动申请和续期 HTTPS 证书）。
+#
+# 前提：一台有公网 IP 的服务器，80 和 443 端口空闲并已在防火墙/安全组放行，
+#       域名（例如 desk.example.com）的 A/AAAA 记录已指向这台服务器。
+# 启动：cd web && echo "DOMAIN=desk.example.com" > .env && docker compose up -d --build
+# 详细说明见 ../docs/web-server.md。
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    # 只给本机访问；对外由 caddy 提供 HTTPS。已有 nginx/宝塔 时可以只启动这个服务：docker compose up -d --build web
+    ports:
+      - "127.0.0.1:8787:8787"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?请在 web/.env 里设置 DOMAIN=你的域名}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

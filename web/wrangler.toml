@@ -1,0 +1,24 @@
+# Web 访问的信令服务器和网页：Cloudflare Worker + Durable Objects。
+# 部署：cd web && npm install && npx wrangler login && npx wrangler deploy
+# 详细说明见 ../docs/web-server.md。
+name = "android-desk"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+# 默认部署到 https://android-desk.<你的子域>.workers.dev。
+# 用自己的域名（域名需已托管在这个 Cloudflare 账号）：取消下面 routes 的注释，把域名换成你的；
+# 不想再保留 workers.dev 地址时，把 workers_dev 改成 false。
+workers_dev = true
+# routes = [{ pattern = "desk.example.com", custom_domain = true }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

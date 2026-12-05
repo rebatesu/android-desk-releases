@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>小微群控 · Web 访问</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="login" class="login">
+    <form id="login-form" class="card" autocomplete="off">
+      <h1>小微群控</h1>
+      <p class="muted">输入电脑端「Web 访问」里显示的令牌</p>
+      <input id="token" name="token" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" spellcheck="false"
+             autocapitalize="characters" autocomplete="off" required>
+      <label class="check"><input id="remember" type="checkbox" checked> 在这台设备上记住令牌</label>
+      <button type="submit">连接</button>
+      <p id="login-status" class="status" role="status"></p>
+    </form>
+    <p class="muted small">画面和操作通过 WebRTC 与电脑直连，不经过服务器。</p>
+  </main>
+
+  <main id="desk" class="desk" hidden>
+    <aside class="side">
+      <header>
+        <strong id="desk-name">小微群控</strong>
+        <button id="logout" class="link">退出</button>
+      </header>
+      <p id="desk-status" class="status"></p>
+      <ul id="devices" class="devices"></ul>
+    </aside>
+    <section class="stage">
+      <div id="screen" class="screen" tabindex="0">
+        <video id="video" autoplay playsinline muted></video>
+        <p id="placeholder" class="placeholder">从左侧选择一台设备</p>
+      </div>
+      <nav class="keys">
+        <button data-key="back" title="返回">◀</button>
+        <button data-key="home" title="主屏幕">●</button>
+        <button data-key="recents" title="最近任务">■</button>
+        <button data-key="voldown" title="音量-">音量-</button>
+        <button data-key="volup" title="音量+">音量+</button>
+        <button data-key="power" title="电源">电源</button>
+      </nav>
+      <form id="text-form" class="text">
+        <input id="text" placeholder="输入文字，回车发送到手机（支持中文）" autocomplete="off">
+        <button type="submit">发送</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

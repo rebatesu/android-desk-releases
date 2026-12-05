@@ -1,0 +1,6 @@
+# docker-compose.yml 用的 Caddy 配置：域名来自环境变量 DOMAIN，证书自动申请和续期。
+# Caddy 的 reverse_proxy 自动支持 WebSocket，不需要额外设置。
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:8787
+}

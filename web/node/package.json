@@ -1,0 +1,16 @@
+{
+  "name": "android-desk-web-node",
+  "private": true,
+  "description": "小微群控 Web 访问：自建信令服务器（Node.js 版，与 ../src/worker.js 行为一致）",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
